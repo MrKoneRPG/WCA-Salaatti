@@ -175,9 +175,28 @@ Carts taulukon luonti osuus:
 );
 Tehdään testi data:
 
-INSERT INTO carts(name,capacity) VALUES('Testi','2');
+INSERT INTO carts(name,capacity) VALUES('Cart-1','1');
+INSERT INTO carts(name,capacity) VALUES('Cart-2','2');
+INSERT INTO carts(name,capacity) VALUES('Cart-3','3');
+INSERT INTO carts(name,capacity) VALUES('Cart-4','4');
+INSERT INTO carts(name,capacity) VALUES('Cart-5','5');
+INSERT INTO carts(name,capacity) VALUES('Cart-6','6');
+INSERT INTO carts(name,capacity) VALUES('Cart-7','7');
+INSERT INTO carts(name,capacity) VALUES('Cart-8','8');
+INSERT INTO carts(name,capacity) VALUES('Cart-9','9');
 INSERT INTO carts(name,capacity) VALUES('Cart-10','10');
+INSERT INTO carts(name,capacity) VALUES('Cart-11','11');
+INSERT INTO carts(name,capacity) VALUES('Cart-12','12');
+INSERT INTO carts(name,capacity) VALUES('Cart-13','13');
+INSERT INTO carts(name,capacity) VALUES('Cart-14','14');
 INSERT INTO carts(name,capacity) VALUES('Cart-15','15');
+INSERT INTO carts(name,capacity) VALUES('Cart-16','16');
+INSERT INTO carts(name,capacity) VALUES('Cart-17','17');
+INSERT INTO carts(name,capacity) VALUES('Cart-18','18');
+INSERT INTO carts(name,capacity) VALUES('Cart-19','19');
+INSERT INTO carts(name,capacity) VALUES('Cart-20','20');
+INSERT INTO carts(name,capacity) VALUES('Cart-21','21');
+INSERT INTO carts(name,capacity) VALUES('Cart-22','22');
 SELECT *FROM carts;
 
 Plan ja position database osioiden luonti:
