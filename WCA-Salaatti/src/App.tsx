@@ -8,6 +8,8 @@ import SavedPlansPage from './pages/SavedPlansPage'
 import { fetchCarts, fetchCategories, fetchPlan, fetchProducts, savePlan } from './api/plansApi'
 import type { Cart } from './types/Cart'
 import type { Category } from './types/Category'
+import PlanPosition from './components/PlanPosition'
+
 
 const SIZE_TEMPLATES = [10, 15]
 const DEFAULT_SIZE = 10
@@ -383,38 +385,21 @@ function App() {
               style={{ gridTemplateColumns: `repeat(${columns}, minmax(64px, 1fr))` }}
             >
               {slots.map((product, index) => (
-                <div
-                  key={index}
-                  className={product ? 'slot filled' : 'slot'}
-                  onClick={() => placeInSlot(index)}
-                  title={product?.productName}
-                >
-                  <span className="slot-number">{index + 1}</span>
+              <PlanPosition
+              key={index + 1}
+              positionNumber={index + 1}
+              selectedProduct={product}
+               onChoose={(positionNumber) => {
+              if (!selected) return
 
-                  {product ? (
-                    <>
-                      {product.imageUrl ? (
-                        <img src={product.imageUrl} alt={product.productName} />
-                      ) : (
-                        <div className="no-image">{product.productName.charAt(0)}</div>
-                      )}
-                      <span className="slot-name">{product.productName}</span>
-                      <button
-                        type="button"
-                        className="slot-clear"
-                        onClick={(e) => {
-                          e.stopPropagation() // don't also trigger the slot's own click
-                          clearSlot(index)
-                        }}
-                      >
-                        ×
-                      </button>
-                    </>
-                  ) : (
-                    <span className="slot-empty">Empty</span>
-                  )}
-                </div>
-              ))}
+                placeInSlot(positionNumber - 1)
+              }}
+              onRemove={(positionNumber) => {
+              clearSlot(positionNumber - 1)
+              }}
+             />
+            ))}
+             
             </div>
           </section>
 
