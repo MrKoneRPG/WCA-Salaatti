@@ -213,6 +213,8 @@ function App() {
 
   // 2 rows; odd sizes put the extra slot on the top row
   const columns = Math.ceil(slots.length / 2)
+  const occupiedCount = slots.filter((product) => product !== null).length
+  const occupiedPercentage = Math.round((occupiedCount / slots.length) * 100)
 
   const layoutColumns = [
     showProducts ? PRODUCTS_WIDTH : COLLAPSED_WIDTH,
@@ -371,6 +373,10 @@ function App() {
                 {planMessage || (hasUnsavedChanges ? 'Unsaved changes' : planId ? 'Saved' : '')}
               </span>
             </div>
+
+            <p className="position-occupancy">
+              {occupiedCount} / {slots.length} positions - {occupiedPercentage}%
+            </p>
 
             <p className="salad-bar-hint">
               {selected
