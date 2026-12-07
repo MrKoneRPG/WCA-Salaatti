@@ -19,8 +19,16 @@ const PRODUCT_COLUMNS = `
   categoryId
 `;
 
+// MariaDB returns DECIMAL and VARCHAR columns as strings, so convert them to numbers.
+// Missing or non-numeric values become null instead of 0, so they don't look like valid prices.
+function toNumberOrNull(value: unknown): number | null {
+  if (value === null || value === undefined || String(value).trim() === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
 function toProduct(row: RowDataPacket) {
-  return { ...row, price: Number(row.price) };
+  return { ...row, price: toNumberOrNull(row.price), packageSize: toNumberOrNull(row.packageSize) };
 }
 
 const app = express();
@@ -66,7 +74,7 @@ app.get("/api/products", async (req, res) => {
        ORDER BY id`
     );
 
-    res.json(rows);
+    res.json(rows.map(toProduct));
   } catch (error) {
     console.error("Database query failed:", error instanceof Error ? error.message : "Unknown error");
     res.status(500).json({ error: "Could not load the backend" });

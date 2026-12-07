@@ -434,6 +434,55 @@
   color: var(--accent);
 }
 
+/* ---------- Cost accounting (right column) ---------- */
+.cost-accounting {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cost-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.cost-input {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.cost-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.cost-results div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cost-results dt {
+  color: var(--text);
+}
+
+.cost-results dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.cost-results dd.negative {
+  color: #e5484d;
+}
+
 /* ---------- Phones and small tablets ---------- */
 @media (max-width: 700px) {
   /* Let the page grow and scroll instead of fitting one screen */

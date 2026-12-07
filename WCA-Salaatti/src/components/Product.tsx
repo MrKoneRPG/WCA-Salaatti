@@ -11,7 +11,7 @@ function Product({ entry }: ProductProps) {
         <img src={entry.imageUrl} alt={entry.productName} loading="lazy" />
       )}
       <h3>{entry.productName}</h3>
-      <p>{entry.GnSize} · {entry.price.toFixed(2)} €</p>
+            <p>{entry.GnSize} · {entry.price !== null ? `${entry.price.toFixed(2)} €` : '–'}</p>
     </article>
   )
 }

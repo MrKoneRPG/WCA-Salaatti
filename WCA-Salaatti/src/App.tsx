@@ -3,6 +3,7 @@ import './App.css'
 import type { ProductData } from './types/ProductData'
 import Product from './components/Product'
 import ProductBrowser from './components/ProductBrowser'
+import CostAccounting from './components/CostAccounting'
 import SavedPlansPage from './pages/SavedPlansPage'
 import { fetchCarts, fetchPlan, savePlan } from './api/plansApi'
 import type { Cart } from './types/Cart'
@@ -28,6 +29,7 @@ function App() {
   const [sizeInput, setSizeInput] = useState(String(DEFAULT_SIZE))
   const [showProducts, setShowProducts] = useState(true)
   const [showCosts, setShowCosts] = useState(true)
+  const [sellingPriceInput, setSellingPriceInput] = useState('')
 
   const [page, setPage] = useState<'builder' | 'saved'>('builder')
   const [planId, setPlanId] = useState<number | null>(null)
@@ -418,7 +420,13 @@ function App() {
               <h2>Cost accounting</h2>
             </div>
 
-            {showCosts && <>{/* cost accounting content goes here */}</>}
+            {showCosts && (
+              <CostAccounting
+                slots={slots}
+                sellingPriceInput={sellingPriceInput}
+                onSellingPriceChange={setSellingPriceInput}
+              />
+            )}
           </aside>
         </main>
       )}
