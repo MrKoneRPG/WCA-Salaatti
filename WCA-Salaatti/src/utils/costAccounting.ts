@@ -55,6 +55,8 @@ export function calculateCostEstimate(
   if (invalidPositions.length > 0) {
     return { status: 'invalidPurchasePrice', positionNumbers: invalidPositions }
   }
+  
+// empty comment to try git pushing
 
   const averagePurchasePrice = sum / occupiedCount
 
