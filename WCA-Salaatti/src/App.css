@@ -466,6 +466,7 @@
 .cost-results div {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 8px;
 }
 
@@ -477,6 +478,8 @@
   margin: 0;
   font-weight: 600;
   color: var(--text-h);
+  text-align: right;
+  white-space: nowrap; /* keeps "7.59 €/kg" on one line so every value lines up on the right edge */
 }
 
 .cost-results dd.negative {

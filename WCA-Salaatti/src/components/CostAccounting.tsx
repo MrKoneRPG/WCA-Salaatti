@@ -3,7 +3,6 @@ import {
   calculateCostEstimate,
   formatNumber,
   parseSellingPrice,
-  purchasePricePerKg,
 } from '../utils/costAccounting'
 
 type CostAccountingProps = {
@@ -18,10 +17,10 @@ export default function CostAccounting({
   onSellingPriceChange,
 }: CostAccountingProps) {
   const sellingPrice = parseSellingPrice(sellingPriceInput)
-  // Empty slots stay null; occupied slots get their €/kg price (null if it can't be calculated)
+  // Empty slots stay null; occupied slots use the product's current purchase price from the DB
   const estimate = calculateCostEstimate(
     slots.map((product) =>
-      product === null ? null : { purchasePrice: purchasePricePerKg(product) },
+      product === null ? null : { purchasePrice: product.price },
     ),
     sellingPrice,
   )

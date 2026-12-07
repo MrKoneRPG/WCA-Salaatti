@@ -26,15 +26,6 @@ export function isValidSellingPrice(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0
 }
 
-// products.price is per package and packageSize is in kg, so €/kg = price / packageSize.
-// Returns null when either value is missing or invalid, which blocks the estimate.
-export function purchasePricePerKg(product: { price: unknown; packageSize: unknown }): number | null {
-  const { price, packageSize } = product
-  if (!isValidPurchasePrice(price)) return null
-  if (typeof packageSize !== 'number' || !Number.isFinite(packageSize) || packageSize <= 0) return null
-  return price / packageSize
-}
-
 // Accepts both "10.5" and "10,5". Empty input = no selling price.
 export function parseSellingPrice(input: string): number | undefined {
   const trimmed = input.trim().replace(',', '.')
@@ -64,6 +55,8 @@ export function calculateCostEstimate(
   if (invalidPositions.length > 0) {
     return { status: 'invalidPurchasePrice', positionNumbers: invalidPositions }
   }
+  
+// empty comment to try git pushing
 
   const averagePurchasePrice = sum / occupiedCount
 
