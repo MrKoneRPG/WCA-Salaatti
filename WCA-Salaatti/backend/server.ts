@@ -3,6 +3,7 @@ import mysql from "mysql2/promise";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 import express from "express";
 import cors from "cors";
+import type { ErrorRequestHandler } from "express";
 import type { plan } from "../src/types/plan";
 import { validatePlan } from "./validators/planValidators";
 
@@ -449,6 +450,11 @@ const plan = planRows[0];
       WHERE id = ?`,
       [plan.cart_id]
      );
+     if (cartRows.length === 0) {
+       return res.status(404).json({
+         error: "The cart for this plan no longer exists"
+       });
+     }
      const capacity = Number(cartRows[0].capacity);
 
      const [positionRows] =
@@ -490,10 +496,21 @@ const plan = planRows[0];
     );
 
     res.status(500).json({
-      error: "Could not update the plan"
+      error: "Could not open the plan"
     });
   } 
 });
+
+const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error instanceof SyntaxError) {
+    return res.status(400).json({ error: "Invalid request data" });
+  }
+
+  console.error("Unhandled server error:", error instanceof Error ? error.message : "Unknown error");
+  return res.status(500).json({ error: "The request could not be completed" });
+};
+
+app.use(errorHandler);
     
   
 

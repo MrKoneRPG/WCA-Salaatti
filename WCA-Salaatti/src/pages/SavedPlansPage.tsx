@@ -16,30 +16,40 @@ export default function SavedPlansPage({ onOpen, onDeleted, openError }: Props) 
   const [status, setStatus] = useState<Status>('loading')
   const [busyId, setBusyId] = useState<number | null>(null)
   const [message, setMessage] = useState('')
+  const [loadMessage, setLoadMessage] = useState('')
 
   async function loadPlans() {
     setStatus('loading')
-    try {
-      const [planRows, cartRows] = await Promise.all([fetchPlans(), fetchCarts()])
-      setPlans(planRows)
-      setCarts(cartRows)
+    setLoadMessage('')
+    const [plansResult, cartsResult] = await Promise.allSettled([fetchPlans(), fetchCarts()])
+    if (plansResult.status === 'fulfilled') {
+      setPlans(plansResult.value)
+      setCarts(cartsResult.status === 'fulfilled' ? cartsResult.value : [])
       setStatus('ready')
-    } catch {
+      if (cartsResult.status === 'rejected') {
+        setLoadMessage('Saved plans loaded, but cart details could not be loaded.')
+      }
+    } else {
       setStatus('error')
+      setLoadMessage('')
     }
   }
 
   useEffect(() => {
     let ignore = false
-    Promise.all([fetchPlans(), fetchCarts()])
-      .then(([planRows, cartRows]) => {
+    Promise.allSettled([fetchPlans(), fetchCarts()])
+      .then(([plansResult, cartsResult]) => {
         if (ignore) return
-        setPlans(planRows)
-        setCarts(cartRows)
-        setStatus('ready')
-      })
-      .catch(() => {
-        if (!ignore) setStatus('error')
+        if (plansResult.status === 'fulfilled') {
+          setPlans(plansResult.value)
+          setCarts(cartsResult.status === 'fulfilled' ? cartsResult.value : [])
+          setStatus('ready')
+          if (cartsResult.status === 'rejected') {
+            setLoadMessage('Saved plans loaded, but cart details could not be loaded.')
+          }
+        } else {
+          setStatus('error')
+        }
       })
     return () => {
       ignore = true
@@ -58,7 +68,7 @@ export default function SavedPlansPage({ onOpen, onDeleted, openError }: Props) 
     try {
       await deletePlan(id)
       onDeleted(id)
-      await loadPlans()
+      setPlans((current) => current.filter((plan) => plan.id !== id))
     } catch {
       setMessage('Could not delete the plan. Please try again.')
     } finally {
@@ -75,6 +85,7 @@ export default function SavedPlansPage({ onOpen, onDeleted, openError }: Props) 
         </button>
       </div>
 
+      {loadMessage && <p className="plan-error">{loadMessage}</p>}
       {openError && <p className="plan-error">{openError}</p>}
       {message && <p className="plan-error">{message}</p>}
 

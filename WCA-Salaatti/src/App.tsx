@@ -5,7 +5,7 @@ import Product from './components/Product'
 import ProductBrowser from './components/ProductBrowser'
 import CostAccounting from './components/CostAccounting'
 import SavedPlansPage from './pages/SavedPlansPage'
-import { fetchCarts, fetchPlan, savePlan } from './api/plansApi'
+import { fetchCarts, fetchCategories, fetchPlan, fetchProducts, savePlan } from './api/plansApi'
 import type { Cart } from './types/Cart'
 import type { Category } from './types/Category'
 
@@ -43,19 +43,30 @@ function App() {
   async function loadServerEntries(): Promise<ProductData[] | null> {
     setLoadError('')
     try {
-      const [productResponse, categoryResponse] = await Promise.all([
-        fetch('http://localhost:3001/api/products'),
-        fetch('http://localhost:3001/api/categories'),
+      const [productsResult, categoriesResult] = await Promise.allSettled([
+        fetchProducts(),
+        fetchCategories(),
       ])
-      if (!productResponse.ok || !categoryResponse.ok) throw new Error('Could not load entries')
-      const products: ProductData[] = await productResponse.json()
-      const categoryRows: Category[] = await categoryResponse.json()
+      if (productsResult.status === 'rejected') {
+        throw new Error(
+          productsResult.reason instanceof Error
+            ? productsResult.reason.message
+            : 'Could not load products. Please try again.',
+        )
+      }
+      const products = productsResult.value
       setServerEntries(products)
-      setCategories(categoryRows)
+      if (categoriesResult.status === 'fulfilled') {
+        setCategories(categoriesResult.value)
+      } else {
+        setCategories([])
+        setLoadError('Products loaded, but categories could not be loaded.')
+      }
       setLoaded(true)
       return products
-    } catch {
-      setLoadError('Could not connect to the backend.')
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'Could not load products. Please try again.')
+      setLoaded(false)
       return null
     }
   }
