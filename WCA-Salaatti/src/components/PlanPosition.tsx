@@ -16,43 +16,72 @@ function PlanPosition({
   onRemove,
 }: PlanPositionProps) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
+
   const imageUrl = selectedProduct?.imageUrl
-  const showImage = Boolean(imageUrl && imageUrl !== failedImageUrl)
+
+  const showImage = Boolean(
+    imageUrl && imageUrl !== failedImageUrl
+  )
 
   return (
-    <section className="plan-position" aria-label={`Position ${positionNumber}`}>
-      <span className="plan-position-number">{positionNumber}</span>
+    <section
+      className="plan-position"
+      aria-label={`Position ${positionNumber}`}
+      title={selectedProduct?.productName}
+    >
+      <span className="plan-position-number">
+        {positionNumber}
+      </span>
+
       {selectedProduct ? (
         <>
-          {showImage ? (
-            <img
-              className="plan-position-image"
-              src={imageUrl}
-              alt={selectedProduct.productName}
-              onError={() => setFailedImageUrl(imageUrl ?? null)}
-            />
-          ) : (
-            <div className="plan-position-image-fallback" aria-label="Image unavailable">
-              No image
-            </div>
-          )}
-          <span className="plan-position-product-name">{selectedProduct.productName}</span>
+          <div className="plan-position-image-wrapper">
+            {showImage ? (
+              <img
+                className="plan-position-image"
+                src={imageUrl}
+                alt={selectedProduct.productName}
+                onError={() =>
+                  setFailedImageUrl(imageUrl ?? null)
+                }
+              />
+            ) : (
+              <div
+                className="plan-position-image-fallback"
+                aria-label="Image unavailable"
+              >
+                {selectedProduct.productName.charAt(0)}
+              </div>
+            )}
+          </div>
+
           <div className="plan-position-actions">
-            <button type="button" onClick={() => onChoose(positionNumber)}>
-              Change
+            <button
+              type="button"
+              title="Change product"
+              onClick={() => onChoose(positionNumber)}
+            >
+              ✎
             </button>
-            <button type="button" onClick={() => onRemove(positionNumber)}>
-              Remove
+
+            <button
+              type="button"
+              title="Remove product"
+              onClick={() => onRemove(positionNumber)}
+            >
+              ×
             </button>
           </div>
         </>
       ) : (
-        <>
-          <span className="plan-position-empty">Empty</span>
-          <button type="button" onClick={() => onChoose(positionNumber)}>
-            Add
-          </button>
-        </>
+        <button
+          type="button"
+          className="plan-position-add"
+          title="Add product"
+          onClick={() => onChoose(positionNumber)}
+        >
+          +
+        </button>
       )}
     </section>
   )
