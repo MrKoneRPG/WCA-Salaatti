@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { categories as Cart } from '../types/Cart'
+import type { Cart } from '../types/Cart'
 import { deletePlan, fetchCarts, fetchPlans, type PlanSummary } from '../api/plansApi'
 
 type Props = {
