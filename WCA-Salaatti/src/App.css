@@ -176,6 +176,24 @@
   line-height: 1.2;
 }
 
+/* Product name under the picture in a plan position.
+   Always visible, max 2 lines; the full name shows on hover */
+.plan-position-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 6px 0 4px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-h);
+  word-break: break-word;
+}
+
 .slot:hover {
   border-color: var(--accent);
 }
@@ -209,6 +227,11 @@
   opacity: 0.6;
   overflow-wrap: normal;
 }
+
+.plan-position-name {
+    font-size: 14px;
+    margin: 4px 0 2px;
+  }
 
 .slot-clear {
   position: absolute;

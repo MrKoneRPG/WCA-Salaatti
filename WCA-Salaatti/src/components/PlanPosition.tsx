@@ -27,6 +27,7 @@ function PlanPosition({
     <section
       className="plan-position"
       aria-label={`Position ${positionNumber}`}
+      // Full name on hover, useful when a long name is cut to 2 lines
       title={selectedProduct?.productName}
     >
       <span className="plan-position-number">
@@ -54,6 +55,11 @@ function PlanPosition({
               </div>
             )}
           </div>
+
+          {/* Product name, always visible */}
+          <span className="plan-position-name">
+            {selectedProduct.productName}
+          </span>
 
           <div className="plan-position-actions">
             <button
